@@ -20,6 +20,10 @@ extends Node2D
 @onready var p1ht : RichTextLabel = $"Main Canvas/Header/Player 1 Health"
 @onready var p2ht:RichTextLabel = $"Main Canvas/Header/Player 2 Health"
 
+
+@onready var sp1:Sprite2D = $"Main Canvas/Shieldp1"
+@onready var sp2 : Sprite2D = $"Main Canvas/Shieldp2"
+
 var player1h = 500
 var player2h = 500
 var player1max = 1000
@@ -67,6 +71,17 @@ var plaguetimep2 = 0
 var plaguecdp1 = 0
 var plaguecdp2 = 0
 
+var sheildp1 = false
+var shieldp2 = false
+
+var boostp1 = false
+var boostcountp1 = 0
+var boostcountp2 = 0
+var boostp2 = false
+
+var boostamnt = 1.5
+
+
 func _ready():
 	healbackground.visible = false
 	dmgbackground.visible = false
@@ -80,6 +95,8 @@ func _ready():
 	plague.pivot_offset = plague.size / 2
 	boost.pivot_offset = boost.size / 2
 	sheild.pivot_offset = sheild.size / 2
+	sp1.visible = false
+	sp2.visible = false
 	vampire.self_modulate = Color(1.0 , 1.0 , 1.0 , 1.0)
 	meteor.self_modulate = Color(1.0 ,1.0 , 1.0 , 1.0)
 	clean.self_modulate = Color(1.0 , 1.0 , 1.0 , 1.0)
@@ -121,14 +138,24 @@ func _on_strike_button_up():
 	var tween = get_tree().create_tween()
 	tween.tween_property(strike , "scale" , Vector2(1 , 1) , .1)
 	if turn == "PLAYER1":
-		player2h -= 75
+		if shieldp2 == false:
+			if boostp1 == true:
+				player2h -= (75 * boostamnt)
+			else:
+				player2h -= 75
 		p2ht.text = str(player2h) + " / " + str(player2max)
+		shieldp2 = false
 		damageanim()
 		turncooldown()
 		turn = "PLAYER2"
 		update_ui()
 	elif turn == "PLAYER2":
-		player1h -= 75
+		if sheildp1 == false:
+			if boostp2 == true:
+				player1h -= (75 * boostamnt)
+			else:
+				player1h -= 75
+		sheildp1 = false
 		p1ht.text = str(player1h) + " / " + str(player1max)
 		damageanim()
 		turncooldown()
@@ -140,6 +167,14 @@ func _on_strike_button_up():
 func update_ui():
 	p1ht.text = str(player1h) + " / " + str(player1max)
 	p2ht.text = str(player2h) + " / " + str(player2max)
+	if sheildp1 == true:
+		sp1.visible = true
+	
+	if shieldp2 == true:
+		sp2.visible = true
+	
+	
+	
 	if turn == "PLAYER1":
 		pointerp1.visible = true
 		pointerp2.visible = false
@@ -236,7 +271,12 @@ func _on_vampire_button_up():
 		var tween = get_tree().create_tween()
 		tween.tween_property(vampire , "scale" , Vector2(1 ,1) , .1)
 		player1h += vampireheal
-		player2h -= vampiredmg
+		if shieldp2 == false:
+			if boostp1 == true:
+				player2h -= (vampiredmg * boostamnt)
+			else:
+				player2h -= vampiredmg
+		shieldp2 = false
 		vampirep1 = 2
 		turncooldown()
 		turn = "PLAYER2"
@@ -250,7 +290,12 @@ func _on_vampire_button_up():
 		var tween = get_tree().create_tween()
 		tween.tween_property(vampire , "scale" , Vector2(1 ,1) ,.1)
 		player2h += vampireheal
-		player1h -= vampiredmg
+		if sheildp1 == false:
+			if boostp2 == true:
+				player1h -= (vampiredmg * boostamnt)
+			else:
+				player1h -= vampiredmg
+		sheildp1 = false
 		vampirep2 = 2
 		turncooldown()
 		turn = "PLAYER1"
@@ -279,11 +324,19 @@ func turncooldown():
 			posioncountp1 -= 1
 		
 		if plaguecdp1 > 0:
-			posioncdp1 -= 1
+			plaguecdp1 -= 1
 		
 		if plaguetimep1 > 0:
 			player2h -= plaguedmg
 			plaguetimep1 -= 1
+		
+		
+		if boostcountp1 > 0:
+			boostcountp1 -= 1
+		
+		if boostcountp1 == 0:
+			boostp1 = false
+
 		
 	elif turn == "PLAYER2":
 		if vampirep2 > 0:
@@ -303,12 +356,17 @@ func turncooldown():
 			poisoncountp2 -= 1
 		
 		if plaguecdp2 > 0:
-			posioncdp2 -= 1
+			plaguecdp2 -= 1
 		
 		if plaguetimep2 > 0:
 			player1h -= plaguedmg
 			plaguetimep2 -= 1
-
+		
+		if boostcountp2 > 0:
+			boostcountp2 -= 1
+		
+		if boostcountp2 == 0:
+			boostp2 = false
 
 
 
@@ -335,7 +393,12 @@ func _on_meteor_button_up():
 	if turn == "PLAYER1" and meteorp1 == 0:
 		var tween = get_tree().create_tween()
 		tween.tween_property(meteor , "scale" , Vector2(1 ,1) , .1)
-		player2h -= meteordmg
+		if shieldp2 == false:
+			if boostp1 == true:
+				player2h -= (meteordmg * boostamnt)
+			else:
+				player2h -= meteordmg
+		shieldp2 = false
 		meteorp1 = 4
 		turncooldown()
 		turn = "PLAYER2"
@@ -346,7 +409,12 @@ func _on_meteor_button_up():
 	elif turn == "PLAYER2" and meteorp2 == 0:
 		var tween = get_tree().create_tween()
 		tween.tween_property(meteor , "scale" , Vector2(1 ,1) ,.1)
-		player1h -= meteordmg
+		if sheildp1 == false:
+			if boostp2 == true:
+				player1h -= (meteordmg * boostamnt)
+			else:
+				player1h -= meteordmg
+		sheildp1 = false
 		meteorp2 = 4
 		turncooldown()
 		turn = "PLAYER1"
@@ -517,7 +585,7 @@ func _on_plague_button_down():
 
 
 func _on_plague_button_up():
-	if turn == "PLAYER1" and plaguecdp2 == 0:
+	if turn == "PLAYER1" and plaguecdp1 == 0:
 		var tween = get_tree().create_tween()
 		tween.tween_property(plague, "scale" , Vector2(1 ,1) , .1)
 		player2h -= plaguedmg
@@ -542,3 +610,71 @@ func _on_plague_button_up():
 		turn = "PLAYER1"
 		update_ui()
 		damageanim()
+
+
+
+
+func _on_boost_button_down():
+	if turn == "PLAYER1":
+		var tween = get_tree().create_tween()
+		tween.tween_property(boost , "scale" , Vector2(.9 ,.9) , .1)
+	if turn == "PLAYER2":
+		var tween = get_tree().create_tween()
+		tween.tween_property(boost , "scale" , Vector2(.9 ,.9) ,.1)
+
+
+
+
+func _on_boost_button_up():
+	if turn == "PLAYER1":
+		var tween = get_tree().create_tween()
+		tween.tween_property(boost, "scale" , Vector2(1 ,1) , .1)
+		boostp1 = true
+		boostcountp1 = 2
+		turncooldown()
+		turn = "PLAYER2"
+		update_ui()
+	
+	elif turn == "PLAYER2":
+		var tween = get_tree().create_tween()
+		tween.tween_property(boost , "scale" , Vector2(1 ,1) ,.1)
+		boostp2 = true
+		boostcountp2 = 2
+		turncooldown()
+		turn = "PLAYER1"
+		update_ui()
+
+
+
+
+
+
+func _on_sheild_button_down():
+	if turn == "PLAYER1":
+		var tween = get_tree().create_tween()
+		tween.tween_property(sheild , "scale" , Vector2(.9 ,.9) , .1)
+	if turn == "PLAYER2":
+		var tween = get_tree().create_tween()
+		tween.tween_property(sheild , "scale" , Vector2(.9 ,.9) ,.1)
+
+
+
+
+func _on_sheild_button_up():
+	if turn == "PLAYER1":
+		var tween = get_tree().create_tween()
+		tween.tween_property(sheild , "scale" , Vector2(1 ,1) , .1)
+		sheildp1 = true
+		sp1.visible = true
+		turncooldown()
+		turn = "PLAYER2"
+		update_ui()
+	
+	elif turn == "PLAYER2":
+		var tween = get_tree().create_tween()
+		tween.tween_property(sheild, "scale" , Vector2(1 ,1) ,.1)
+		shieldp2 = true
+		sp2.visible = true
+		turncooldown()
+		turn = "PLAYER1"
+		update_ui()

@@ -160,6 +160,14 @@ texture = ExtResource("9_2l77h")
 [node name="AutoUpdate" type="Timer" parent="Main Canvas" unique_id=1583954011]
 autostart = true
 
+[node name="Shieldp1" type="Sprite2D" parent="Main Canvas" unique_id=1415436182]
+position = Vector2(200, 29)
+texture = ExtResource("9_2l77h")
+
+[node name="Shieldp2" type="Sprite2D" parent="Main Canvas" unique_id=1242260395]
+position = Vector2(856, 29)
+texture = ExtResource("9_2l77h")
+
 [connection signal="button_down" from="Main Canvas/Strike" to="." method="_on_strike_button_down"]
 [connection signal="button_up" from="Main Canvas/Strike" to="." method="_on_strike_button_up"]
 [connection signal="button_down" from="Main Canvas/Vampire" to="." method="_on_vampire_button_down"]
@@ -176,4 +184,8 @@ autostart = true
 [connection signal="button_up" from="Main Canvas/Mini poison" to="." method="_on_mini_poison_button_up"]
 [connection signal="button_down" from="Main Canvas/Plague" to="." method="_on_plague_button_down"]
 [connection signal="button_up" from="Main Canvas/Plague" to="." method="_on_plague_button_up"]
+[connection signal="button_down" from="Main Canvas/Boost" to="." method="_on_boost_button_down"]
+[connection signal="button_up" from="Main Canvas/Boost" to="." method="_on_boost_button_up"]
+[connection signal="button_down" from="Main Canvas/Sheild" to="." method="_on_sheild_button_down"]
+[connection signal="button_up" from="Main Canvas/Sheild" to="." method="_on_sheild_button_up"]
 [connection signal="timeout" from="Main Canvas/AutoUpdate" to="." method="_on_auto_update_timeout"]
