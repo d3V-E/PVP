@@ -7,8 +7,22 @@
 [ext_resource type="Texture2D" uid="uid://dk3bbvafo12q3" path="res://assets/Header Players.png" id="5_70vka"]
 [ext_resource type="FontFile" uid="uid://duhqq80b2uj1p" path="res://assets/MedievalSharp-Regular.ttf" id="6_2l77h"]
 [ext_resource type="Texture2D" uid="uid://dp80kygpyh5xh" path="res://assets/Breaker Line.png" id="6_ygxny"]
-[ext_resource type="Texture2D" uid="uid://bogipqc3l3ya7" path="res://assets/Holder .png" id="7_wi4c7"]
-[ext_resource type="Texture2D" uid="uid://dft0gt057vkrk" path="res://assets/Pointer.png" id="9_2l77h"]
+[ext_resource type="Texture2D" uid="uid://dw665ycgsyae6" path="res://assets/Strike.png" id="8_5wboo"]
+[ext_resource type="Texture2D" uid="uid://cqn5bgygotptq" path="res://assets/Vampire.png" id="9_6de02"]
+[ext_resource type="Texture2D" uid="uid://bkj35jxqw8ad1" path="res://assets/Meteor.png" id="10_cybgu"]
+[ext_resource type="Texture2D" uid="uid://qgknalkqw6sq" path="res://assets/Quick Heal.png" id="11_wdxbp"]
+[ext_resource type="Texture2D" uid="uid://bq2bi7s1vfufg" path="res://assets/Clean.png" id="12_on6n6"]
+[ext_resource type="Texture2D" uid="uid://cwarl4xkam0p" path="res://assets/Light.png" id="13_x3ega"]
+[ext_resource type="Texture2D" uid="uid://cb3fm5hcpjjrb" path="res://assets/Poison.png" id="14_dcudo"]
+[ext_resource type="Texture2D" uid="uid://ckn64ihd146lp" path="res://assets/Plague.png" id="15_307no"]
+[ext_resource type="Texture2D" uid="uid://dgoq8n7mmatav" path="res://assets/Boost.png" id="16_rr87q"]
+[ext_resource type="Texture2D" uid="uid://35dyb27466u7" path="res://assets/Shield.png" id="17_dp0eu"]
+[ext_resource type="Texture2D" uid="uid://bt45wxt4pup3n" path="res://assets/Indicator Turn.png" id="18_urnot"]
+[ext_resource type="Texture2D" uid="uid://dsmyxl7psqjni" path="res://assets/Shield Icon.png" id="19_4e2rb"]
+[ext_resource type="Texture2D" uid="uid://rh5exw2qxq7r" path="res://assets/Damage Boost Icon.png" id="20_6vdpn"]
+[ext_resource type="Texture2D" uid="uid://cbjnq1o5nafjn" path="res://assets/Poison Indicator.png" id="21_jmxl0"]
+[ext_resource type="Texture2D" uid="uid://b6pjpxipkve8w" path="res://assets/Plague Indicator.png" id="22_sgdes"]
+[ext_resource type="Texture2D" uid="uid://dcu826hbhr2mr" path="res://assets/2.png" id="23_6de02"]
 
 [node name="Main Game" type="Node2D" unique_id=447927896]
 script = ExtResource("1_s3esy")
@@ -82,126 +96,134 @@ offset_left = 39.0
 offset_top = 182.0
 offset_right = 219.0
 offset_bottom = 432.0
-texture_normal = ExtResource("7_wi4c7")
+texture_normal = ExtResource("8_5wboo")
 
 [node name="Vampire" type="TextureButton" parent="Main Canvas" unique_id=1246157631]
 offset_left = 39.0
 offset_top = 446.0
 offset_right = 219.0
 offset_bottom = 696.0
-texture_normal = ExtResource("7_wi4c7")
+texture_normal = ExtResource("9_6de02")
 
 [node name="Meteor" type="TextureButton" parent="Main Canvas" unique_id=2117202653]
 offset_left = 233.0
 offset_top = 182.0
 offset_right = 413.0
 offset_bottom = 432.0
-texture_normal = ExtResource("7_wi4c7")
+texture_normal = ExtResource("10_cybgu")
 
 [node name="Quick Heal" type="TextureButton" parent="Main Canvas" unique_id=1715524697]
 offset_left = 233.0
 offset_top = 446.0
 offset_right = 413.0
 offset_bottom = 696.0
-texture_normal = ExtResource("7_wi4c7")
+texture_normal = ExtResource("11_wdxbp")
 
 [node name="Clean" type="TextureButton" parent="Main Canvas" unique_id=1250342520]
 offset_left = 427.0
 offset_top = 182.0
 offset_right = 607.0
 offset_bottom = 432.0
-texture_normal = ExtResource("7_wi4c7")
+texture_normal = ExtResource("12_on6n6")
 
 [node name="Light" type="TextureButton" parent="Main Canvas" unique_id=280840513]
 offset_left = 427.0
 offset_top = 446.0
 offset_right = 607.0
 offset_bottom = 696.0
-texture_normal = ExtResource("7_wi4c7")
+texture_normal = ExtResource("13_x3ega")
 
 [node name="Mini poison" type="TextureButton" parent="Main Canvas" unique_id=125551378]
 offset_left = 621.0
 offset_top = 182.0
 offset_right = 801.0
 offset_bottom = 432.0
-texture_normal = ExtResource("7_wi4c7")
+texture_normal = ExtResource("14_dcudo")
 
 [node name="Plague" type="TextureButton" parent="Main Canvas" unique_id=1301612013]
 offset_left = 621.0
 offset_top = 446.0
 offset_right = 801.0
 offset_bottom = 696.0
-texture_normal = ExtResource("7_wi4c7")
+texture_normal = ExtResource("15_307no")
 
 [node name="Boost" type="TextureButton" parent="Main Canvas" unique_id=670600422]
 offset_left = 815.0
 offset_top = 182.0
 offset_right = 995.0
 offset_bottom = 432.0
-texture_normal = ExtResource("7_wi4c7")
+texture_normal = ExtResource("16_rr87q")
 
 [node name="Sheild" type="TextureButton" parent="Main Canvas" unique_id=1549487403]
 offset_left = 815.0
 offset_top = 446.0
 offset_right = 995.0
 offset_bottom = 696.0
-texture_normal = ExtResource("7_wi4c7")
+texture_normal = ExtResource("17_dp0eu")
 
 [node name="Pointer1" type="Sprite2D" parent="Main Canvas" unique_id=1011917625]
 position = Vector2(54, 98)
 scale = Vector2(2.375, 2.375)
-texture = ExtResource("9_2l77h")
+texture = ExtResource("18_urnot")
 
 [node name="Pointer2" type="Sprite2D" parent="Main Canvas" unique_id=523819324]
 position = Vector2(702.00006, 98)
 scale = Vector2(2.375, 2.375)
-texture = ExtResource("9_2l77h")
+texture = ExtResource("18_urnot")
 
 [node name="AutoUpdate" type="Timer" parent="Main Canvas" unique_id=1583954011]
 autostart = true
 
 [node name="Shieldp1" type="Sprite2D" parent="Main Canvas" unique_id=1415436182]
 position = Vector2(200, 29)
-texture = ExtResource("9_2l77h")
+texture = ExtResource("19_4e2rb")
 
 [node name="Shieldp2" type="Sprite2D" parent="Main Canvas" unique_id=1242260395]
 position = Vector2(856, 29)
-texture = ExtResource("9_2l77h")
+texture = ExtResource("19_4e2rb")
 
 [node name="Info" type="RichTextLabel" parent="Main Canvas" unique_id=377425108]
 anchors_preset = -1
 anchor_right = 0.47000003
 anchor_bottom = 0.23500001
 offset_left = 1018.0
-offset_top = 182.0
+offset_top = 194.0
 offset_right = 651.39996
-offset_bottom = 526.8
+offset_bottom = 442.8
 theme_override_fonts/normal_font = ExtResource("6_2l77h")
 theme_override_font_sizes/normal_font_size = 30
 
 [node name="Boostp1" type="Sprite2D" parent="Main Canvas" unique_id=85326029]
 position = Vector2(240, 29)
-texture = ExtResource("9_2l77h")
+texture = ExtResource("20_6vdpn")
 
 [node name="Boostp2" type="Sprite2D" parent="Main Canvas" unique_id=1699128083]
 position = Vector2(896, 29)
-texture = ExtResource("9_2l77h")
+texture = ExtResource("20_6vdpn")
 
 [node name="Poisonp1" type="Sprite2D" parent="Main Canvas" unique_id=1802642269]
 position = Vector2(280, 29)
-texture = ExtResource("9_2l77h")
+texture = ExtResource("21_jmxl0")
 
 [node name="Poisonp2" type="Sprite2D" parent="Main Canvas" unique_id=106342454]
 position = Vector2(936, 29)
-texture = ExtResource("9_2l77h")
+texture = ExtResource("21_jmxl0")
 
 [node name="Plaguep1" type="Sprite2D" parent="Main Canvas" unique_id=2058435726]
 position = Vector2(320, 29)
-texture = ExtResource("9_2l77h")
+texture = ExtResource("22_sgdes")
 
 [node name="Plaguep2" type="Sprite2D" parent="Main Canvas" unique_id=1110595937]
 position = Vector2(976, 29)
-texture = ExtResource("9_2l77h")
+texture = ExtResource("22_sgdes")
+
+[node name="instructions" type="TextureButton" parent="Main Canvas" unique_id=440600429]
+offset_left = 1020.0
+offset_top = 618.0
+offset_right = 1266.0
+offset_bottom = 700.0
+texture_normal = ExtResource("23_6de02")
+stretch_mode = 0
 
 [node name="Game Over" type="Sprite2D" parent="Main Canvas" unique_id=1624056357]
 visible = false
@@ -267,3 +289,5 @@ vertical_alignment = 1
 [connection signal="mouse_entered" from="Main Canvas/Sheild" to="." method="_on_sheild_mouse_entered"]
 [connection signal="mouse_exited" from="Main Canvas/Sheild" to="." method="_on_sheild_mouse_exited"]
 [connection signal="timeout" from="Main Canvas/AutoUpdate" to="." method="_on_auto_update_timeout"]
+[connection signal="button_down" from="Main Canvas/instructions" to="." method="_on_instructions_button_down"]
+[connection signal="button_up" from="Main Canvas/instructions" to="." method="_on_instructions_button_up"]

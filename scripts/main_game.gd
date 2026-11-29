@@ -1,7 +1,7 @@
 extends Node2D
 
 
-
+@onready var instruct:TextureButton = $"Main Canvas/instructions"
 @onready var pointerp1:Sprite2D = $"Main Canvas/Pointer1"
 @onready var pointerp2:Sprite2D = $"Main Canvas/Pointer2"
 @onready var healbackground:Sprite2D = $"Main Canvas/Heal"
@@ -16,7 +16,7 @@ extends Node2D
 @onready var plague:TextureButton = $"Main Canvas/Plague"
 @onready var boost:TextureButton = $"Main Canvas/Boost"
 @onready var sheild :TextureButton = $"Main Canvas/Sheild"
-@onready var winback:Sprite2D = $"Main Canvas/Game Over/Win"
+@onready var winback:Sprite2D = $"Main Canvas/Game Over"
 @onready var p1ht : RichTextLabel = $"Main Canvas/Header/Player 1 Health"
 @onready var p2ht:RichTextLabel = $"Main Canvas/Header/Player 2 Health"
 
@@ -93,6 +93,7 @@ var boostamnt = 1.5
 
 func _ready():
 	noinfo()
+	instruct.pivot_offset = instruct.size / 2
 	healbackground.visible = false
 	dmgbackground.visible = false
 	strike.pivot_offset = strike.size / 2
@@ -162,6 +163,7 @@ func _on_strike_button_up():
 				player2h -= 75
 		p2ht.text = str(player2h) + " / " + str(player2max)
 		shieldp2 = false
+		sp2.visible = false
 		damageanim()
 		turncooldown()
 		turn = "PLAYER2"
@@ -173,6 +175,7 @@ func _on_strike_button_up():
 			else:
 				player1h -= 75
 		sheildp1 = false
+		sp1.visible = false
 		p1ht.text = str(player1h) + " / " + str(player1max)
 		damageanim()
 		turncooldown()
@@ -184,8 +187,10 @@ func _on_strike_button_up():
 func update_ui():
 	if player1h <= 0:
 		$"Main Canvas/Game Over/Win".text = "PLAYER 2 WINS"
+		gameover()
 	if player2h <= 0:
 		$"Main Canvas/Game Over/Win".text = "PLAYER 1 WINS"
+		gameover()
 	
 	p1ht.text = str(player1h) + " / " + str(player1max)
 	p2ht.text = str(player2h) + " / " + str(player2max)
@@ -299,6 +304,7 @@ func _on_vampire_button_up():
 			else:
 				player2h -= vampiredmg
 		shieldp2 = false
+		sp2.visible = false
 		vampirep1 = 2
 		turncooldown()
 		turn = "PLAYER2"
@@ -318,6 +324,7 @@ func _on_vampire_button_up():
 			else:
 				player1h -= vampiredmg
 		sheildp1 = false
+		sp1.visible = false
 		vampirep2 = 2
 		turncooldown()
 		turn = "PLAYER1"
@@ -437,6 +444,7 @@ func _on_meteor_button_up():
 			else:
 				player2h -= meteordmg
 		shieldp2 = false
+		sp2.visible = false
 		meteorp1 = 4
 		turncooldown()
 		turn = "PLAYER2"
@@ -453,6 +461,7 @@ func _on_meteor_button_up():
 			else:
 				player1h -= meteordmg
 		sheildp1 = false
+		sp1.visible = false
 		meteorp2 = 4
 		turncooldown()
 		turn = "PLAYER1"
@@ -512,8 +521,10 @@ func _on_clean_button_up():
 		tween.tween_property(clean , "scale" , Vector2(1 ,1) , .1)
 		player1h += cleanheal
 		cleanp1 = 2
-		posioncountp1 = 0
-		plaguetimep1 = 0
+		pip1.visible = false
+		plgp1.visible = false
+		poisoncountp2 = 0
+		plaguetimep2 = 0
 		turncooldown()
 		turn = "PLAYER2"
 		update_ui()
@@ -527,8 +538,10 @@ func _on_clean_button_up():
 		tween.tween_property(clean , "scale" , Vector2(1 ,1) ,.1)
 		player2h += cleanheal
 		cleanp2 = 2
-		poisoncountp2 = 0
-		plaguetimep2 = 0
+		pip2.visible = false
+		plgp2.visible = false
+		posioncountp1 = 0
+		plaguetimep1 = 0
 		turncooldown()
 		turn = "PLAYER1"
 		update_ui()
@@ -927,3 +940,18 @@ func _on_sheild_mouse_exited():
 
 func gameover():
 	winback.visible = true
+
+
+
+
+func _on_instructions_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(instruct , "scale" , Vector2(.9 , .9), .1)
+
+
+
+
+func _on_instructions_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(instruct , "scale" , Vector2(1 , 1) , .1)
+	get_tree().change_scene_to_file("res://scenes/instructions.tscn")

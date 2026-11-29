@@ -1,11 +1,52 @@
 [gd_scene format=3 uid="uid://djsmm8pyer30n"]
 
 [ext_resource type="Texture2D" uid="uid://c1atwek875286" path="res://assets/Main Background.png" id="1_dkfqi"]
+[ext_resource type="Script" uid="uid://bjw5tkhdao6ed" path="res://scripts/instructions.gd" id="1_r7su1"]
+[ext_resource type="FontFile" uid="uid://duhqq80b2uj1p" path="res://assets/MedievalSharp-Regular.ttf" id="2_nisbi"]
+[ext_resource type="Texture2D" uid="uid://n1jcawfa4hgv" path="res://assets/Previous.png" id="3_njqp3"]
+[ext_resource type="Texture2D" uid="uid://bj5nadtpjfhxq" path="res://assets/Next.png" id="5_c6be6"]
 
 [node name="Instructions" type="Node2D" unique_id=111373767]
+script = ExtResource("1_r7su1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=818245104]
 
 [node name="MainBackground" type="Sprite2D" parent="CanvasLayer" unique_id=1563928141]
 position = Vector2(640, 360)
 texture = ExtResource("1_dkfqi")
+
+[node name="Header" type="RichTextLabel" parent="CanvasLayer" unique_id=406362137]
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 498.0
+offset_bottom = 95.0
+theme_override_fonts/normal_font = ExtResource("2_nisbi")
+theme_override_font_sizes/normal_font_size = 64
+text = "INSTRUCTIONS"
+
+[node name="Previous" type="TextureButton" parent="CanvasLayer" unique_id=2078351624]
+anchors_preset = -1
+anchor_right = 0.059000004
+anchor_bottom = 0.47400004
+offset_left = 8.0
+offset_top = 612.0
+offset_right = 32.479996
+offset_bottom = 370.71997
+texture_normal = ExtResource("3_njqp3")
+stretch_mode = 0
+
+[node name="Next" type="TextureButton" parent="CanvasLayer" unique_id=64333083]
+anchors_preset = -1
+anchor_right = 0.059000004
+anchor_bottom = 0.47400004
+offset_left = 1172.0
+offset_top = 612.0
+offset_right = 1196.48
+offset_bottom = 370.71997
+texture_normal = ExtResource("5_c6be6")
+stretch_mode = 0
+
+[connection signal="button_down" from="CanvasLayer/Previous" to="." method="_on_previous_button_down"]
+[connection signal="button_up" from="CanvasLayer/Previous" to="." method="_on_previous_button_up"]
+[connection signal="button_down" from="CanvasLayer/Next" to="." method="_on_next_button_down"]
+[connection signal="button_up" from="CanvasLayer/Next" to="." method="_on_next_button_up"]
