@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://djsmm8pyer30n"]
+
+[ext_resource type="Texture2D" uid="uid://c1atwek875286" path="res://assets/Main Background.png" id="1_dkfqi"]
+
+[node name="Instructions" type="Node2D" unique_id=111373767]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=818245104]
+
+[node name="MainBackground" type="Sprite2D" parent="CanvasLayer" unique_id=1563928141]
+position = Vector2(640, 360)
+texture = ExtResource("1_dkfqi")

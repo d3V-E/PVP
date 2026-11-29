@@ -16,13 +16,22 @@ extends Node2D
 @onready var plague:TextureButton = $"Main Canvas/Plague"
 @onready var boost:TextureButton = $"Main Canvas/Boost"
 @onready var sheild :TextureButton = $"Main Canvas/Sheild"
-
+@onready var winback:Sprite2D = $"Main Canvas/Game Over/Win"
 @onready var p1ht : RichTextLabel = $"Main Canvas/Header/Player 1 Health"
 @onready var p2ht:RichTextLabel = $"Main Canvas/Header/Player 2 Health"
 
 
 @onready var sp1:Sprite2D = $"Main Canvas/Shieldp1"
 @onready var sp2 : Sprite2D = $"Main Canvas/Shieldp2"
+
+@onready var btp1:Sprite2D = $"Main Canvas/Boostp1"
+@onready var btp2 :Sprite2D = $"Main Canvas/Boostp2"
+
+@onready var pip1 :Sprite2D = $"Main Canvas/Poisonp1"
+@onready var pip2:Sprite2D = $"Main Canvas/Poisonp2"
+
+@onready var plgp1:Sprite2D = $"Main Canvas/Plaguep1"
+@onready var plgp2:Sprite2D = $"Main Canvas/Plaguep2"
 
 var player1h = 500
 var player2h = 500
@@ -96,8 +105,15 @@ func _ready():
 	plague.pivot_offset = plague.size / 2
 	boost.pivot_offset = boost.size / 2
 	sheild.pivot_offset = sheild.size / 2
+	winback.visible = false
 	sp1.visible = false
 	sp2.visible = false
+	btp1.visible = false
+	btp2.visible = false
+	pip1.visible = false
+	pip2.visible = false
+	plgp1.visible = false
+	plgp2.visible = false
 	vampire.self_modulate = Color(1.0 , 1.0 , 1.0 , 1.0)
 	meteor.self_modulate = Color(1.0 ,1.0 , 1.0 , 1.0)
 	clean.self_modulate = Color(1.0 , 1.0 , 1.0 , 1.0)
@@ -166,6 +182,11 @@ func _on_strike_button_up():
 
 
 func update_ui():
+	if player1h <= 0:
+		$"Main Canvas/Game Over/Win".text = "PLAYER 2 WINS"
+	if player2h <= 0:
+		$"Main Canvas/Game Over/Win".text = "PLAYER 1 WINS"
+	
 	p1ht.text = str(player1h) + " / " + str(player1max)
 	p2ht.text = str(player2h) + " / " + str(player2max)
 	if sheildp1 == true:
@@ -321,22 +342,30 @@ func turncooldown():
 			posioncdp1 -= 1
 		
 		if posioncountp1 > 0:
+			pip2.visible = true
 			player2h -= posionpassive
 			posioncountp1 -= 1
+		else:
+			pip2.visible = false
 		
 		if plaguecdp1 > 0:
 			plaguecdp1 -= 1
 		
 		if plaguetimep1 > 0:
+			plgp2.visible = true
 			player2h -= plaguedmg
 			plaguetimep1 -= 1
+		else:
+			plgp2.visible = false
 		
 		
 		if boostcountp1 > 0:
 			boostcountp1 -= 1
+			btp1.visible = true
 		
 		if boostcountp1 == 0:
 			boostp1 = false
+			btp1.visible = false
 
 		
 	elif turn == "PLAYER2":
@@ -353,21 +382,29 @@ func turncooldown():
 			posioncdp2 -= 1
 		
 		if poisoncountp2 > 0:
+			pip1.visible = true
 			player1h -= posionpassive
 			poisoncountp2 -= 1
+		else:
+			pip1.visible = false
 		
 		if plaguecdp2 > 0:
 			plaguecdp2 -= 1
 		
 		if plaguetimep2 > 0:
+			plgp1.visible = true
 			player1h -= plaguedmg
 			plaguetimep2 -= 1
+		else:
+			plgp2.visible = false
 		
 		if boostcountp2 > 0:
 			boostcountp2 -= 1
+			btp2.visible = true
 		
 		if boostcountp2 == 0:
 			boostp2 = false
+			btp2.visible = false
 
 
 
@@ -475,6 +512,8 @@ func _on_clean_button_up():
 		tween.tween_property(clean , "scale" , Vector2(1 ,1) , .1)
 		player1h += cleanheal
 		cleanp1 = 2
+		posioncountp1 = 0
+		plaguetimep1 = 0
 		turncooldown()
 		turn = "PLAYER2"
 		update_ui()
@@ -488,6 +527,8 @@ func _on_clean_button_up():
 		tween.tween_property(clean , "scale" , Vector2(1 ,1) ,.1)
 		player2h += cleanheal
 		cleanp2 = 2
+		poisoncountp2 = 0
+		plaguetimep2 = 0
 		turncooldown()
 		turn = "PLAYER1"
 		update_ui()
@@ -881,3 +922,8 @@ NO COOLDOWN"
 
 func _on_sheild_mouse_exited():
 	noinfo()
+
+
+
+func gameover():
+	winback.visible = true
