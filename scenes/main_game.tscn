@@ -78,72 +78,72 @@ position = Vector2(640, 154)
 texture = ExtResource("6_ygxny")
 
 [node name="Strike" type="TextureButton" parent="Main Canvas" unique_id=310836473]
-offset_left = 159.0
+offset_left = 39.0
 offset_top = 182.0
-offset_right = 339.0
+offset_right = 219.0
 offset_bottom = 432.0
 texture_normal = ExtResource("7_wi4c7")
 
 [node name="Vampire" type="TextureButton" parent="Main Canvas" unique_id=1246157631]
-offset_left = 159.0
+offset_left = 39.0
 offset_top = 446.0
-offset_right = 339.0
+offset_right = 219.0
 offset_bottom = 696.0
 texture_normal = ExtResource("7_wi4c7")
 
 [node name="Meteor" type="TextureButton" parent="Main Canvas" unique_id=2117202653]
-offset_left = 353.0
+offset_left = 233.0
 offset_top = 182.0
-offset_right = 533.0
+offset_right = 413.0
 offset_bottom = 432.0
 texture_normal = ExtResource("7_wi4c7")
 
 [node name="Quick Heal" type="TextureButton" parent="Main Canvas" unique_id=1715524697]
-offset_left = 353.0
+offset_left = 233.0
 offset_top = 446.0
-offset_right = 533.0
+offset_right = 413.0
 offset_bottom = 696.0
 texture_normal = ExtResource("7_wi4c7")
 
 [node name="Clean" type="TextureButton" parent="Main Canvas" unique_id=1250342520]
-offset_left = 547.0
+offset_left = 427.0
 offset_top = 182.0
-offset_right = 727.0
+offset_right = 607.0
 offset_bottom = 432.0
 texture_normal = ExtResource("7_wi4c7")
 
 [node name="Light" type="TextureButton" parent="Main Canvas" unique_id=280840513]
-offset_left = 547.0
+offset_left = 427.0
 offset_top = 446.0
-offset_right = 727.0
+offset_right = 607.0
 offset_bottom = 696.0
 texture_normal = ExtResource("7_wi4c7")
 
 [node name="Mini poison" type="TextureButton" parent="Main Canvas" unique_id=125551378]
-offset_left = 741.0
+offset_left = 621.0
 offset_top = 182.0
-offset_right = 921.0
+offset_right = 801.0
 offset_bottom = 432.0
 texture_normal = ExtResource("7_wi4c7")
 
 [node name="Plague" type="TextureButton" parent="Main Canvas" unique_id=1301612013]
-offset_left = 741.0
+offset_left = 621.0
 offset_top = 446.0
-offset_right = 921.0
+offset_right = 801.0
 offset_bottom = 696.0
 texture_normal = ExtResource("7_wi4c7")
 
 [node name="Boost" type="TextureButton" parent="Main Canvas" unique_id=670600422]
-offset_left = 935.0
+offset_left = 815.0
 offset_top = 182.0
-offset_right = 1115.0
+offset_right = 995.0
 offset_bottom = 432.0
 texture_normal = ExtResource("7_wi4c7")
 
 [node name="Sheild" type="TextureButton" parent="Main Canvas" unique_id=1549487403]
-offset_left = 935.0
+offset_left = 815.0
 offset_top = 446.0
-offset_right = 1115.0
+offset_right = 995.0
 offset_bottom = 696.0
 texture_normal = ExtResource("7_wi4c7")
 
@@ -168,24 +168,55 @@ texture = ExtResource("9_2l77h")
 position = Vector2(856, 29)
 texture = ExtResource("9_2l77h")
 
+[node name="Info" type="RichTextLabel" parent="Main Canvas" unique_id=377425108]
+anchors_preset = -1
+anchor_right = 0.47000003
+anchor_bottom = 0.23500001
+offset_left = 1018.0
+offset_top = 182.0
+offset_right = 651.39996
+offset_bottom = 526.8
+theme_override_fonts/normal_font = ExtResource("6_2l77h")
+theme_override_font_sizes/normal_font_size = 30
+
 [connection signal="button_down" from="Main Canvas/Strike" to="." method="_on_strike_button_down"]
 [connection signal="button_up" from="Main Canvas/Strike" to="." method="_on_strike_button_up"]
+[connection signal="mouse_entered" from="Main Canvas/Strike" to="." method="_on_strike_mouse_entered"]
+[connection signal="mouse_exited" from="Main Canvas/Strike" to="." method="_on_strike_mouse_exited"]
 [connection signal="button_down" from="Main Canvas/Vampire" to="." method="_on_vampire_button_down"]
 [connection signal="button_up" from="Main Canvas/Vampire" to="." method="_on_vampire_button_up"]
+[connection signal="mouse_entered" from="Main Canvas/Vampire" to="." method="_on_vampire_mouse_entered"]
+[connection signal="mouse_exited" from="Main Canvas/Vampire" to="." method="_on_vampire_mouse_exited"]
 [connection signal="button_down" from="Main Canvas/Meteor" to="." method="_on_meteor_button_down"]
 [connection signal="button_up" from="Main Canvas/Meteor" to="." method="_on_meteor_button_up"]
+[connection signal="mouse_entered" from="Main Canvas/Meteor" to="." method="_on_meteor_mouse_entered"]
+[connection signal="mouse_exited" from="Main Canvas/Meteor" to="." method="_on_meteor_mouse_exited"]
 [connection signal="button_down" from="Main Canvas/Quick Heal" to="." method="_on_quick_heal_button_down"]
 [connection signal="button_up" from="Main Canvas/Quick Heal" to="." method="_on_quick_heal_button_up"]
+[connection signal="mouse_entered" from="Main Canvas/Quick Heal" to="." method="_on_quick_heal_mouse_entered"]
+[connection signal="mouse_exited" from="Main Canvas/Quick Heal" to="." method="_on_quick_heal_mouse_exited"]
 [connection signal="button_down" from="Main Canvas/Clean" to="." method="_on_clean_button_down"]
 [connection signal="button_up" from="Main Canvas/Clean" to="." method="_on_clean_button_up"]
+[connection signal="mouse_entered" from="Main Canvas/Clean" to="." method="_on_clean_mouse_entered"]
+[connection signal="mouse_exited" from="Main Canvas/Clean" to="." method="_on_clean_mouse_exited"]
 [connection signal="button_down" from="Main Canvas/Light" to="." method="_on_light_button_down"]
 [connection signal="button_up" from="Main Canvas/Light" to="." method="_on_light_button_up"]
+[connection signal="mouse_entered" from="Main Canvas/Light" to="." method="_on_light_mouse_entered"]
+[connection signal="mouse_exited" from="Main Canvas/Light" to="." method="_on_light_mouse_exited"]
 [connection signal="button_down" from="Main Canvas/Mini poison" to="." method="_on_mini_poison_button_down"]
 [connection signal="button_up" from="Main Canvas/Mini poison" to="." method="_on_mini_poison_button_up"]
+[connection signal="mouse_entered" from="Main Canvas/Mini poison" to="." method="_on_mini_poison_mouse_entered"]
+[connection signal="mouse_exited" from="Main Canvas/Mini poison" to="." method="_on_mini_poison_mouse_exited"]
 [connection signal="button_down" from="Main Canvas/Plague" to="." method="_on_plague_button_down"]
 [connection signal="button_up" from="Main Canvas/Plague" to="." method="_on_plague_button_up"]
+[connection signal="mouse_entered" from="Main Canvas/Plague" to="." method="_on_plague_mouse_entered"]
+[connection signal="mouse_exited" from="Main Canvas/Plague" to="." method="_on_plague_mouse_exited"]
 [connection signal="button_down" from="Main Canvas/Boost" to="." method="_on_boost_button_down"]
 [connection signal="button_up" from="Main Canvas/Boost" to="." method="_on_boost_button_up"]
+[connection signal="mouse_entered" from="Main Canvas/Boost" to="." method="_on_boost_mouse_entered"]
+[connection signal="mouse_exited" from="Main Canvas/Boost" to="." method="_on_boost_mouse_exited"]
 [connection signal="button_down" from="Main Canvas/Sheild" to="." method="_on_sheild_button_down"]
 [connection signal="button_up" from="Main Canvas/Sheild" to="." method="_on_sheild_button_up"]
+[connection signal="mouse_entered" from="Main Canvas/Sheild" to="." method="_on_sheild_mouse_entered"]
+[connection signal="mouse_exited" from="Main Canvas/Sheild" to="." method="_on_sheild_mouse_exited"]
 [connection signal="timeout" from="Main Canvas/AutoUpdate" to="." method="_on_auto_update_timeout"]

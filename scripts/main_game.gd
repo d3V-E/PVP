@@ -83,6 +83,7 @@ var boostamnt = 1.5
 
 
 func _ready():
+	noinfo()
 	healbackground.visible = false
 	dmgbackground.visible = false
 	strike.pivot_offset = strike.size / 2
@@ -678,3 +679,205 @@ func _on_sheild_button_up():
 		turncooldown()
 		turn = "PLAYER1"
 		update_ui()
+
+
+
+func noinfo():
+	$"Main Canvas/Info".text = ""
+
+
+
+
+func _on_strike_mouse_entered():
+	$"Main Canvas/Info".text = "STRIKE
+
+75 DMG
+
+NO COOLDOWN"
+
+
+
+
+
+
+func _on_strike_mouse_exited():
+	noinfo()
+
+
+
+
+
+func _on_vampire_mouse_entered():
+	$"Main Canvas/Info".text = "VAMPIRE
+
+65 DMG
+
+35 HEAL
+
+2 TURN COOLDOWN"
+
+
+
+
+
+
+
+func _on_vampire_mouse_exited():
+	noinfo()
+
+
+
+
+
+func _on_meteor_mouse_entered():
+	$"Main Canvas/Info".text = "METEOR
+
+150 DMG
+
+4 TURN COOLDOWN"
+
+
+
+
+
+
+func _on_meteor_mouse_exited():
+	noinfo()
+
+
+
+
+
+func _on_quick_heal_mouse_entered():
+	$"Main Canvas/Info".text = "QUICK HEAL
+
+50 HEAL
+
+NO COOLDOWN"
+
+
+
+
+
+func _on_quick_heal_mouse_exited():
+	noinfo()
+
+
+
+
+func _on_clean_mouse_entered():
+	$"Main Canvas/Info".text = "CLEAN
+
+30 HEAL
+
+2 TURN COOLDOWN
+
+CLEARS ALL POISON"
+
+
+
+
+
+func _on_clean_mouse_exited():
+	noinfo()
+
+
+
+
+
+
+func _on_light_mouse_entered():
+	$"Main Canvas/Info".text = "LIGHT
+
+125 HEAL
+
+3 TURN COOLDOWN"
+
+
+
+
+
+func _on_light_mouse_exited():
+	noinfo()
+
+
+
+
+
+
+func _on_mini_poison_mouse_entered():
+	$"Main Canvas/Info".text = "POISON
+
+20 X 3 + 20 DMG
+
+3 TURN COOLDOWN"
+
+
+
+
+
+
+func _on_mini_poison_mouse_exited():
+	noinfo()
+
+
+
+
+func _on_plague_mouse_entered():
+	$"Main Canvas/Info".text = "PLAGUE
+
+75 X 2 + 75 DMG
+
+5 TURN COOLDOWN"
+
+
+func _on_plague_mouse_exited():
+	noinfo()
+
+
+
+
+
+func _on_boost_mouse_entered():
+	$"Main Canvas/Info".text = "BOOST
+
+1.5 DMG BOOST
+
+LASTS 2 TURNS
+
+NO COOLDOWN
+
+DOES NOT STACK"
+
+
+
+
+
+
+
+func _on_boost_mouse_exited():
+	noinfo()
+
+
+
+
+
+func _on_sheild_mouse_entered():
+	$"Main Canvas/Info".text = "SHIELD
+
+BLOCKS ONLY:
+-STRIKE
+-METEOR
+-VAMPIRE
+
+DOES NOT STACK
+
+NO COOLDOWN"
+
+
+
+
+
+
+func _on_sheild_mouse_exited():
+	noinfo()
