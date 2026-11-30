@@ -373,6 +373,9 @@ func turncooldown():
 		if boostcountp1 == 0:
 			boostp1 = false
 			btp1.visible = false
+		
+		if lightcp1 > 0:
+			lightcp1 -= 1
 
 		
 	elif turn == "PLAYER2":
@@ -403,7 +406,7 @@ func turncooldown():
 			player1h -= plaguedmg
 			plaguetimep2 -= 1
 		else:
-			plgp2.visible = false
+			plgp1.visible = false
 		
 		if boostcountp2 > 0:
 			boostcountp2 -= 1
@@ -412,6 +415,9 @@ func turncooldown():
 		if boostcountp2 == 0:
 			boostp2 = false
 			btp2.visible = false
+		
+		if lightcp2 > 0:
+			lightcp2 -= 1
 
 
 
@@ -483,14 +489,14 @@ func _on_quick_heal_button_up():
 	var tween = get_tree().create_tween()
 	tween.tween_property(quickheal , "scale" , Vector2(1 , 1) , .1)
 	if turn == "PLAYER1":
-		player1h += 50
+		player1h = min(player1h + 50 , player1max)
 		p1ht.text = str(player1h) + " / " + str(player1max)
 		healanim()
 		turncooldown()
 		turn = "PLAYER2"
 		update_ui()
 	elif turn == "PLAYER2":
-		player2h += 50
+		player2h = min(player2h + 50 , player2max)
 		p2ht.text = str(player2h) + " / " + str(player2max)
 		healanim()
 		turncooldown()
@@ -519,7 +525,7 @@ func _on_clean_button_up():
 	if turn == "PLAYER1" and cleanp1 == 0:
 		var tween = get_tree().create_tween()
 		tween.tween_property(clean , "scale" , Vector2(1 ,1) , .1)
-		player1h += cleanheal
+		player1h = min(player1h + cleanheal , player1max)
 		cleanp1 = 2
 		pip1.visible = false
 		plgp1.visible = false
@@ -536,7 +542,7 @@ func _on_clean_button_up():
 	elif turn == "PLAYER2" and cleanp2 == 0:
 		var tween = get_tree().create_tween()
 		tween.tween_property(clean , "scale" , Vector2(1 ,1) ,.1)
-		player2h += cleanheal
+		player2h = min(player2h + cleanheal , player2max)
 		cleanp2 = 2
 		pip2.visible = false
 		plgp2.visible = false
@@ -567,7 +573,7 @@ func _on_light_button_up():
 	if turn == "PLAYER1" and lightcp1 == 0:
 		var tween = get_tree().create_tween()
 		tween.tween_property(light , "scale" , Vector2(1 ,1) , .1)
-		player1h += lightheal
+		player1h = min(player1h + lightheal , player1max)
 		lightcp1 = 3
 		turncooldown()
 		turn = "PLAYER2"
@@ -577,7 +583,7 @@ func _on_light_button_up():
 	elif turn == "PLAYER2" and lightcp2 == 0:
 		var tween = get_tree().create_tween()
 		tween.tween_property(light , "scale" , Vector2(1 ,1) ,.1)
-		player2h += lightheal
+		player2h = min(player2h + lightheal , player2max)
 		lightcp2 = 3
 		turncooldown()
 		turn = "PLAYER1"
